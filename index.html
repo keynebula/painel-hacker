@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Inscrição</title>
+  <style>
+    body {
+      background-color: black;
+      color: #00ff00;
+      font-family: monospace;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      border: 2px solid #00ff00;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px;
+      background: rgba(0, 255, 0, 0.05);
+    }
+    input, button {
+      background: black;
+      color: #00ff00;
+      border: 2px solid #00ff00;
+      border-radius: 5px;
+      padding: 8px;
+      margin: 5px;
+    }
+    .upload-box {
+      border: 2px dashed #00ff00;
+      padding: 20px;
+      margin: 10px 0;
+    }
+    .status-box {
+      border: 2px solid #00ff00;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 20px;
+      background: rgba(0, 255, 0, 0.05);
+      text-align: left;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .stat {
+      border: 2px solid #00ff00;
+      border-radius: 10px;
+      padding: 15px;
+      background: rgba(0, 255, 0, 0.1);
+    }
+    .green { color: #00ff00; }
+    .red { color: red; }
+    .yellow { color: yellow; }
+  </style>
+</head>
+<body>
+  <!-- Enviar comprovante -->
+  <div class="container">
+    <h2>📤 Enviar Comprovante</h2>
+    <label>Seu nome de usuário do Discord:</label><br>
+    <input type="text" id="username" placeholder="Digite seu nick do Discord"><br><br>
+
+    <div class="upload-box">
+      <p>📸 Arraste e solte sua imagem aqui ou clique abaixo:</p>
+      <input type="file" id="fileInput" accept="image/*"><br><br>
+      <button onclick="sendToDiscord()">Selecionar e Enviar</button>
+    </div>
+  </div>
+
+  <!-- Status das inscrições -->
+  <div class="container">
+    <h2>📋 Status das Inscrições</h2>
+    <div class="status-box">
+      <p>[ Usuário: Exemplo1 ]</p>
+      <p>[ Status: <span class="green">Aprovado ✅</span> ]</p>
+    </div>
+    <div class="status-box">
+      <p>[ Usuário: Exemplo2 ]</p>
+      <p>[ Status: <span class="red">Reprovado ❌</span> ]</p>
+    </div>
+    <div class="status-box">
+      <p>[ Usuário: Exemplo3 ]</p>
+      <p>[ Status: <span class="yellow">Aguardando ⏳</span> ]</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat green">
+        <h3>0</h3>
+        <p>Total de Submissões</p>
+      </div>
+      <div class="stat green">
+        <h3>0</h3>
+        <p>Aprovadas</p>
+      </div>
+      <div class="stat red">
+        <h3>0</h3>
+        <p>Reprovadas</p>
+      </div>
+      <div class="stat yellow">
+        <h3>0</h3>
+        <p>Aguardando</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function sendToDiscord() {
+      const username = document.getElementById("username").value.trim();
+      const fileInput = document.getElementById("fileInput");
+
+      if (!username) {
+        alert("Digite seu nome de usuário do Discord!");
+        return;
+      }
+      if (fileInput.files.length === 0) {
+        alert("Selecione uma imagem!");
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const formData = new FormData();
+      formData.append("username", "cherokibiu"); // nome do bot
+      formData.append("content", 📩 Novo envio!\n👤 Usuário: **${username}**);
+      formData.append("file", file);
+
+      const webhookURL = "https://discord.com/api/webhooks/1419522847767920741/PHiH0BSEeOyxRIGYZyqKgU1ej0p6NwEtme0BVkWgqTHxjVG4188mu-5GGs5t3vTZig9P";
+
+      try {
+        await fetch(webhookURL, {
+          method: "POST",
+          body: formData
+        });
+        alert("✅ Enviado com sucesso para o Discord!");
+      } catch (error) {
+        alert("❌ Erro ao enviar!");
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>
